@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@theme {
+  --color-sand: #FAF7F2; --color-clay: #B85042; --color-nile: #1D4E4E;
+  --color-brass: #C59B27; --color-ink: #1F2421;
+  --font-sans: "Cairo Variable", system-ui, sans-serif;
+}
+/* ألوان تتغير مع الوضع */
+:root { color-scheme: light; --page: #FAF7F2; --text: #1F2421; --heading: #1D4E4E; --card: #FFFFFF; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; --page: #141A19; --text: #F1ECE3; --heading: #8FCFC4; --card: #1E2726; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --page: #141A19; --text: #F1ECE3; --heading: #8FCFC4; --card: #1E2726; }
+@theme inline { --color-heading: var(--heading); }
+body { background: var(--page); color: var(--text); transition: background-color .3s, color .3s; }
+
+.icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .icon-sun { display: block; }
+  :root:not([data-theme="light"]) .icon-moon { display: none; }
+}
+:root[data-theme="dark"] .icon-sun { display: block; }
+:root[data-theme="dark"] .icon-moon { display: none; }
+
+.chip { display: inline-flex; min-height: 40px; min-width: 40px; align-items: center; justify-content: center;
+  padding: 0 .8rem; border: 1.5px solid var(--color-brass); border-radius: 999px; font-weight: 700; cursor: pointer;
+  transition: background-color .25s, color .25s, transform .25s; }
+.link { background: linear-gradient(var(--color-brass), var(--color-brass)) center bottom / 0 3px no-repeat;
+  transition: background-size .3s; }
+.btn { position: relative; display: inline-block; overflow: hidden; border-radius: 6px; padding: .75rem 1.75rem;
+  background: var(--color-clay); color: #fff; font-weight: 700; transition: transform .25s, box-shadow .25s; }
+.btn::after { content: ""; position: absolute; inset: 0; transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .45), transparent); transition: transform .6s; }
+/* كارت القسم: إطار خيامية يظهر، وارتفاع، ولون يملأ الخلفية */
+.tile { position: relative; isolation: isolate; border-radius: 14px; padding: 6px;
+  background: var(--card); transition: transform .35s cubic-bezier(.2,.8,.2,1.4), box-shadow .35s; }
+.tile::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0; transition: opacity .35s;
+  background: conic-gradient(from 45deg, var(--color-clay) 25%, var(--color-nile) 0 50%, var(--color-brass) 0 75%, var(--color-nile) 0) 0 0 / 22px 22px; }
+.tile span { display: block; border-radius: 9px; padding: 3rem 1rem; text-align: center; font-size: 1.6rem; font-weight: 800;
+  color: var(--color-clay); background: linear-gradient(var(--color-nile), var(--color-nile)) bottom / 100% 0 no-repeat var(--card);
+  transition: background-size .4s, color .3s; }
+@media (hover: hover) {
+  .chip:hover { background: var(--color-brass); color: #1F2421; transform: translateY(-2px); }
+  .link:hover { background-size: 100% 3px; }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgb(184 80 66 / .5); }
+  .btn:hover::after { transform: translateX(120%) skewX(-20deg); }
+  .tile:hover { transform: translateY(-10px) rotate(-1deg); box-shadow: 0 18px 36px rgb(197 155 39 / .35); }
+  .tile:hover::before { opacity: 1; }
+  .tile:hover span { background-size: 100% 100%; color: #FAF7F2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .chip:hover, .btn:hover, .tile:hover { transform: none; }
+}
+:focus-visible { outline: 3px solid var(--color-brass); outline-offset: 2px; }
+/* شريط مستوحى من الخيامية: العنصر المميز للهوية */
+.khayamiya { height: 28px; background:
+  conic-gradient(from 45deg, var(--color-clay) 25%, var(--color-nile) 0 50%, var(--color-brass) 0 75%, var(--color-nile) 0)
+  0 0 / 28px 28px; }
+.field { border: 1.5px solid color-mix(in srgb, var(--text) 25%, transparent); border-radius: 8px; padding: .5rem .75rem; background: var(--card); }
+.card { display: block; overflow: hidden; border-radius: 12px; background: var(--card); transition: transform .3s, box-shadow .3s; }
+.zoom { transition: transform .6s; }
+@media (hover: hover) {
+  .card:hover { transform: translateY(-8px); box-shadow: 0 16px 32px rgb(197 155 39 / .35); }
+  .card:hover .zoom { transform: scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) { .card:hover, .card:hover .zoom { transform: none; } }
